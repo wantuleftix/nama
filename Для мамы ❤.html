@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для мамы ❤️</title>
+<style>
+:root{--bg:#fff4f1;--card:#ffffff;--text:#3b2a2a;--muted:#8a6f6f;--accent:#e0566b;--accent2:#f4a259;--border:#f3d5d0;--err:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241719;--card:#33211f;--text:#fbeae6;--muted:#c9a9a4;--accent:#ff7a8d;--accent2:#ffb470;--border:#4b3330;--err:#ff8a7a}}
+:root[data-theme="dark"]{--bg:#241719;--card:#33211f;--text:#fbeae6;--muted:#c9a9a4;--accent:#ff7a8d;--accent2:#ffb470;--border:#4b3330;--err:#ff8a7a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 24px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 40px rgba(224,86,107,.15)}
+.big{font-size:56px;line-height:1;margin-bottom:12px}
+h1{font-size:26px;margin:0 0 10px;color:var(--accent)}
+p{margin:0 0 16px;line-height:1.6;font-size:18px}
+.hint{color:var(--muted);font-size:15px}
+input{width:100%;font-size:22px;text-align:center;padding:14px;border-radius:14px;border:2px solid var(--border);background:transparent;color:var(--text);font-family:inherit;margin:8px 0 12px;outline:none}
+input:focus{border-color:var(--accent)}
+button{width:100%;font-size:18px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;cursor:pointer}
+.err{color:var(--err);font-size:15px;min-height:20px;margin:0 0 10px}
+#msg{display:none}
+#msg .text{text-align:left;font-size:19px;line-height:1.7}
+.sign{text-align:right;color:var(--accent);font-size:28px;margin-top:8px}
+.shake{animation:s .35s}
+@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="card" id="lock">
+  <div class="big">🎁</div>
+  <h1>Для самой любимой</h1>
+  <p class="hint">Здесь спрятано поздравление. Чтобы открыть, введи пароль.</p>
+  <input id="pw" inputmode="numeric" autocomplete="off" placeholder="ДД.ММ.ГГГГ" aria-label="Пароль">
+  <div class="err" id="err"></div>
+  <button id="go">Открыть</button>
+  <p class="hint" style="margin-top:16px;font-size:14px">Подсказка: это дата рождения того, кто тебя очень любит</p>
+</div>
+
+<div class="card" id="msg">
+  <div class="big">🎂</div>
+  <h1>С днём рождения, мамуля!</h1>
+  <div class="text">
+    <p>Мамуль, спасибо, что ты у меня есть. Для меня ты всегда была чем-то большим, чем просто тепло.</p>
+    <p>Я знаю, что иногда могу тебя обидеть, и ты меня прости.</p>
+    <p>Хочу, чтобы в этот день у тебя всё было хорошо, ты была в хорошем настроении и ничего не испортило его.</p>
+    <p>Спасибо.</p>
+  </div>
+  <div class="sign">❤️</div>
+</div>
+
+<script>
+(function(){
+  var ok=["06052013","652013"];
+  var pw=document.getElementById("pw"),err=document.getElementById("err"),lock=document.getElementById("lock"),msg=document.getElementById("msg");
+  function check(){
+    var v=pw.value.replace(/\D/g,"");
+    if(ok.indexOf(v)!==-1){
+      lock.style.display="none";msg.style.display="block";
+    }else{
+      err.textContent="Не подходит, попробуй ещё раз ❤️";
+      lock.classList.remove("shake");void lock.offsetWidth;lock.classList.add("shake");
+    }
+  }
+  document.getElementById("go").addEventListener("click",check);
+  pw.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+})();
+</script>
+</body>
+</html>
